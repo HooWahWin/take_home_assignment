@@ -1,7 +1,14 @@
 import { setupMinutes } from "./changeovers.js";
-import type { NormalizedScheduleInput, ScheduledOperation, ScheduleKpis } from "./scheduleTypes.js";
+import type {
+  NormalizedScheduleInput,
+  ScheduledOperation,
+  ScheduleKpis,
+} from "./scheduleTypes.js";
 
-export function calculateKpis(input: NormalizedScheduleInput, assignments: ScheduledOperation[]): ScheduleKpis {
+export function calculateKpis(
+  input: NormalizedScheduleInput,
+  assignments: ScheduledOperation[],
+): ScheduleKpis {
   const changeovers = calculateChangeovers(input, assignments);
   return {
     tardiness_minutes: calculateTardiness(input, assignments),
@@ -12,7 +19,10 @@ export function calculateKpis(input: NormalizedScheduleInput, assignments: Sched
   };
 }
 
-function calculateTardiness(input: NormalizedScheduleInput, assignments: ScheduledOperation[]): number {
+function calculateTardiness(
+  input: NormalizedScheduleInput,
+  assignments: ScheduledOperation[],
+): number {
   return input.products.reduce((sum, product) => {
     const completion = Math.max(
       ...assignments
@@ -23,7 +33,10 @@ function calculateTardiness(input: NormalizedScheduleInput, assignments: Schedul
   }, 0);
 }
 
-function calculateChangeovers(input: NormalizedScheduleInput, assignments: ScheduledOperation[]): { count: number; minutes: number } {
+function calculateChangeovers(
+  input: NormalizedScheduleInput,
+  assignments: ScheduledOperation[],
+): { count: number; minutes: number } {
   let count = 0;
   let minutes = 0;
 
@@ -52,12 +65,23 @@ function calculateMakespan(assignments: ScheduledOperation[]): number {
   return Math.max(...ends) - Math.min(...starts);
 }
 
-function calculateUtilization(input: NormalizedScheduleInput, assignments: ScheduledOperation[]): Record<string, number> {
-  return Object.fromEntries(input.resources.map((resource) => {
-    const processing = assignments
-      .filter((assignment) => assignment.resource === resource.id)
-      .reduce((sum, assignment) => sum + assignment.duration, 0);
-    const available = resource.calendar.reduce((sum, window) => sum + window.end - window.start, 0);
-    return [resource.id, available === 0 ? 0 : Math.round((processing / available) * 100)];
-  }));
+function calculateUtilization(
+  input: NormalizedScheduleInput,
+  assignments: ScheduledOperation[],
+): Record<string, number> {
+  return Object.fromEntries(
+    input.resources.map((resource) => {
+      const processing = assignments
+        .filter((assignment) => assignment.resource === resource.id)
+        .reduce((sum, assignment) => sum + assignment.duration, 0);
+      const available = resource.calendar.reduce(
+        (sum, window) => sum + window.end - window.start,
+        0,
+      );
+      return [
+        resource.id,
+        available === 0 ? 0 : Math.round((processing / available) * 100),
+      ];
+    }),
+  );
 }
