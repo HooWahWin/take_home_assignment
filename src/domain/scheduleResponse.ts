@@ -1,8 +1,15 @@
 import { calculateKpis } from "./kpis.js";
 import { formatMinute } from "./time.js";
-import type { NormalizedScheduleInput, ScheduledOperation, ScheduleResponse } from "./scheduleTypes.js";
+import type {
+  NormalizedScheduleInput,
+  ScheduledOperation,
+  ScheduleResponse,
+} from "./scheduleTypes.js";
 
-export function toScheduleResponse(input: NormalizedScheduleInput, assignments: ScheduledOperation[]): ScheduleResponse {
+export function toScheduleResponse(
+  input: NormalizedScheduleInput,
+  assignments: ScheduledOperation[],
+): ScheduleResponse {
   return {
     assignments: assignments.map((assignment) => ({
       product: assignment.product,

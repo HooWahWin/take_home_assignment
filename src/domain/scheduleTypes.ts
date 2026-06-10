@@ -1,3 +1,7 @@
+import type { ObjectiveMode } from "./objectives.js";
+
+export type { ObjectiveMode } from "./objectives.js";
+
 export type RawClientAInput = {
   horizon: { start: string; end: string };
   resources: RawClientAResource[];
@@ -18,8 +22,6 @@ export type RawClientAProduct = {
   due: string;
   route: { capability: string; duration_minutes: number }[];
 };
-
-export type ObjectiveMode = "min_tardiness";
 
 export type TimeWindow = {
   start: number;
